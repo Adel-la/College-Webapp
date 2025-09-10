@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классный сайт - 11 "А"</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --dark-card: #1e1e24;
+            --dark-border: #2d2d3a;
+            --dark-text: #e6e6e6;
+            --dark-hover: #2a2a3a;
+            --primary: #8A2BE2;
+            --secondary: #6A5ACD;
+            --accent: #FF6B6B;
+            --success: #4CC9A7;
+            --gradient-primary: linear-gradient(135deg, #8A2BE2 0%, #6A5ACD 100%);
+            --gradient-accent: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 8px 15px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header styles */
+        header {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(30, 30, 36, 0.9), rgba(30, 30, 36, 0.9)), url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #b0b0b0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Announcements section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .announcements {
+            padding: 3rem 0;
+        }
+
+        .announcement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .announcement-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .announcement-header {
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .announcement-date {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .announcement-body {
+            padding: 1.5rem;
+        }
+
+        .announcement-body p {
+            margin-bottom: 1rem;
+            color: #d0d0d0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .tag-important {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .tag-info {
+            background: rgba(24, 144, 255, 0.2);
+            color: #1890FF;
+        }
+
+        .tag-event {
+            background: rgba(82, 196, 26, 0.2);
+            color: #52C41A;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            color: var(--dark-text);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--dark-border);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Form styles */
+        .contact-form {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            border: 1px solid var(--dark-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--dark-border);
+            background: var(--dark-bg);
+            color: var(--dark-text);
+            font-family: 'Raleway', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 0.5rem auto;
+                width: 80%;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .announcement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                11 "А" Класс
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> О классе</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> Галерея</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Добро пожаловать на сайт 11 "А" класса</h1>
+            <p>Здесь вы найдёте последние новости, объявления и важную информацию о жизни нашего класса</p>
+            <a href="#announcements" class="btn btn-primary"><i class="fas fa-bullhorn"></i> Смотреть объявления</a>
+            <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Связаться с нами</a>
+        </div>
+    </section>
+
+    <section id="announcements" class="announcements">
+        <div class="container">
+            <h2 class="section-title">Доска объявлений</h2>
+            <div class="announcement-grid">
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-users"></i> Собрание родителей</h3>
+                        <div class="announcement-date">15 октября 2023, 18:30</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Важное собрание для родителей учащихся 11 "А" класса. Обсуждение подготовки к выпускным экзаменам.</p>
+                        <span class="tag tag-important">Важно</span>
+                        <span class="tag tag-event">Собрание</span>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-museum"></i> Экскурсия в музей</h3>
+                        <div class="announcement-date">20 октября 2023, 10:00</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Запланирована образовательная экскурсия в исторический музей. Сбор у школы в 9:30.</p>
+                        <span class="tag tag-info">Информация</span>
+                        <span class="tag tag-event">Мероприятие</span>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-flask"></i> Срок сдачи проектов</h3>
+                        <div class="announcement-date">25 октября 2023, 23:59</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Последний день сдачи научных проектов по физике. Работы принимаются в электронном виде.</p>
+                        <span class="tag tag-important">Срочно</span>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-camera"></i> Фотодень</h3>
+                        <div class="announcement-date">28 октября 2023, 12:00</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Приходите в парадной форме для официальных классных фотографий и индивидуальных снимков.</p>
+                        <span class="tag tag-info">Информация</span>
+                        <span class="tag tag-event">Фотосессия</span>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-basketball-ball"></i> Спортивные соревнования</h3>
+                        <div class="announcement-date">5 ноября 2023, 14:00</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Школьные соревнования по баскетболу. Поддержим нашу команду!</p>
+                        <span class="tag tag-event">Спорт</span>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <h3><i class="fas fa-gift"></i> Благотворительная ярмарка</h3>
+                        <div class="announcement-date">12 ноября 2023, 11:00</div>
+                    </div>
+                    <div class="announcement-body">
+                        <p>Готовимся к ежегодной школьной ярмарке. Приносите домашнюю выпечку и поделки.</p>
+                        <span class="tag tag-info">Информация</span>
+                        <span class="tag tag-event">Благотворительность</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="announcements">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Ваш email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Введите ваш email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" class="form-control" placeholder="Введите ваше сообщение"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О нашем классе</h3>
+                    <p>11 "А" класс - это дружное сообщество учеников, родителей и учителей, работающих вместе для достижения успехов в учебе и внеклассной деятельности.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контактная информация</h3>
+                    <p><i class="fas fa-phone"></i> Телефон: +7 (XXX) XXX-XX-XX</p>
+                    <p><i class="fas fa-envelope"></i> Email: class11a@school.example</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Адрес: ул. Школьная, д. 1, каб. 311</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p>Подписывайтесь на наши страницы чтобы быть в курсе всех событий</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Сайт 11 "А" класса. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
